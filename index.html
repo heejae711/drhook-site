@@ -135,6 +135,12 @@
   .reach a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--ink); text-decoration: none; }
   .biz { flex-basis: 100%; font-size: 13px; line-height: 1.7; }
   @media (max-width: 760px) { .work-grid { grid-template-columns: minmax(0, 1fr); } }
+  .work.ads { padding-top: 0; }
+  .work-grid.shorts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+  .work-grid.shorts video { aspect-ratio: 9 / 16; }
+  .work-grid.shorts h3 { font-size: 17px; }
+  @media (max-width: 960px) { .work-grid.shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .work-grid.shorts { gap: 32px 16px; } .work-grid.shorts h3 { font-size: 16px; } .work-grid.shorts p { font-size: 14px; } }
 
   footer { padding: 28px 0 36px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
   .foot { display: flex; flex-wrap: wrap; gap: 4px 16px; }
@@ -202,7 +208,7 @@
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <h2 id="work-title">작업 사례</h2>
-      <p class="lead">기업·기관·방송·제조 분야에 납품한 영상과 자체 제작 샘플입니다.</p>
+      <p class="lead">기업·기관·방송·제조·병원 분야에 납품한 영상과 자체 제작 샘플입니다.</p>
       <ul class="work-grid">
         <li>
           <video src="media/cases/kdna.mp4" poster="media/cases/kdna.jpg" controls playsinline preload="none" aria-label="현대케피코 K-DNA 핵심가치 소개 모션그래픽"></video>
@@ -233,6 +239,45 @@
           <h3>산업 자동화 라인 설명 (NOVA LINE)</h3>
           <span class="kind">자체 제작 샘플 · 42초</span>
           <p>가상의 자동화 설비가 작동하는 순서를 단계별 그래픽으로 설명합니다.</p>
+        </li>
+        <li>
+          <video src="media/cases/salija-mediaboard.mp4" poster="media/cases/salija-mediaboard.jpg" controls playsinline preload="none" aria-label="살리자 한의원 미디어보드 광고"></video>
+          <h3>살리자 한의원 미디어보드 광고</h3>
+          <span class="kind">병원 납품작 · 20초 가로</span>
+          <p>대기실과 건물 전광판에 거는 광고를 진료 과목, 시술 장면, 위치 안내 순서로 정리했습니다.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="work ads" id="ads" aria-labelledby="ads-title">
+    <div class="wrap">
+      <h2 id="ads-title">광고·숏폼 영상</h2>
+      <p class="lead">제품 사진과 짧은 설명만으로 만드는 SNS 광고 소재와 공간·무대 영상입니다.</p>
+      <ul class="work-grid shorts">
+        <li>
+          <video src="media/cases/ovelle-serum.mp4" poster="media/cases/ovelle-serum.jpg" controls playsinline preload="none" aria-label="더마 부스터 세럼 광고 OVELLE"></video>
+          <h3>더마 부스터 세럼 광고</h3>
+          <span class="kind">뷰티 · 자체 제작 샘플 · 20초 세로</span>
+          <p>피부 클로즈업에서 성분 질감, 패키지 컷까지 이어지는 화장품 광고입니다.</p>
+        </li>
+        <li>
+          <video src="media/cases/habit-on-app.mp4" poster="media/cases/habit-on-app.jpg" controls playsinline preload="none" aria-label="헬스케어 앱 광고 HABIT ON"></video>
+          <h3>헬스케어 앱 광고</h3>
+          <span class="kind">AI 인물 · 자체 제작 샘플 · 16초 세로</span>
+          <p>촬영 없이 AI 인물로 건강검진 결과를 받은 직장인의 하루를 그렸습니다.</p>
+        </li>
+        <li>
+          <video src="media/cases/venue-hall.mp4" poster="media/cases/venue-hall.jpg" controls playsinline preload="none" aria-label="연회장 공간 홍보"></video>
+          <h3>연회장 공간 홍보</h3>
+          <span class="kind">공간 · 자체 제작 샘플 · 25초 세로</span>
+          <p>조명과 테이블 연출, 시간대별 분위기를 장면마다 한 문장으로 보여줍니다.</p>
+        </li>
+        <li>
+          <video src="media/cases/stage-led.mp4" poster="media/cases/stage-led.jpg" controls playsinline preload="none" aria-label="국악 공연 무대 LED 배경"></video>
+          <h3>국악 공연 무대 LED 배경</h3>
+          <span class="kind">공연 · 자체 제작 샘플 · 16초 세로</span>
+          <p>수묵화 풍 장면을 만들고 실제 무대 화면에 걸린 모습까지 담았습니다.</p>
         </li>
       </ul>
     </div>
