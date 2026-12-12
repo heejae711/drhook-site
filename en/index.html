@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F9F9F8">
+
+<title>Dr. Hook — Product & Technology Explainer Videos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --paper: #F9F9F8;
+    --ink: #141414;
+    --body: #3B3F45;
+    --muted: #6B7078;
+    --line: #E3E3E0;
+    --stage: #111315;
+    --frame: #1A1D21;
+    --stage-line: #2A2E33;
+    --on-stage: #F4F4F5;
+    --on-stage-muted: #C4C8CC;
+    --mark: #E9B949;
+    --radius: 4px;
+    --gutter: clamp(20px, 5vw, 48px);
+    --wrap: 1180px;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--paper); color: var(--body);
+    font-size: 17px; line-height: 1.75;
+    word-break: keep-all; overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 { color: var(--ink); text-wrap: balance; letter-spacing: -0.025em; font-weight: 600; }
+  p, li, dd { text-wrap: pretty; }
+  .wrap { max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 10; text-decoration: none; border-radius: var(--radius); }
+  .skip:focus-visible { top: 12px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .stage a:focus-visible { outline-color: var(--mark); }
+
+  /* 머리글 */
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+  .logo { color: var(--ink); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 24px; border: 0; border-radius: var(--radius);
+    background: var(--ink); color: #fff; font: inherit; font-weight: 600; font-size: 16px;
+    text-decoration: none; cursor: pointer; touch-action: manipulation;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, box-shadow 150ms ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.quiet { min-height: 40px; padding: 0 16px; font-size: 15px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px #C9C9C4; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { background: #000; }
+    .btn.quiet:hover { background: #EFEFEC; box-shadow: inset 0 0 0 1px #A9A9A3; }
+    .logo:hover, .mail:hover { text-decoration: underline; text-underline-offset: 4px; }
+  }
+
+  /* 첫 화면: 제목 → 설명 → 상담, 그 아래 맡길 수 있는 일 */
+  .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 64px); }
+  .hero h1 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.2; }
+  .hero h1 span { display: inline-block; }
+  .hero .desc { font-size: clamp(17px, 1.6vw, 19px); margin-top: 20px; max-width: 28em; }
+  .hero .btn { margin-top: 28px; }
+  .uses { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .uses div { padding: 18px 24px 0 0; }
+  .uses div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .uses dt { color: var(--ink); font-weight: 600; font-size: 16px; }
+  .uses dd { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: 2px; }
+
+  section { scroll-margin-top: 16px; }
+  h2 { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.3; }
+  .lead { margin-top: 10px; font-size: 16px; max-width: 32em; }
+
+  /* 사례 무대: 결과 장면을 크게, 앞의 두 단계는 작게 */
+  .stage { background: var(--stage); color: var(--on-stage-muted); padding: clamp(56px, 7vw, 96px) 0 clamp(64px, 7vw, 96px); }
+  .stage h2 { color: var(--on-stage); }
+  .stage-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(28px, 3.5vw, 40px); }
+  .tag { font-size: 14px; line-height: 1; padding: 7px 10px; border-radius: var(--radius); border: 1px solid var(--stage-line); color: var(--on-stage-muted); }
+
+  .cuts { list-style: none; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto auto; gap: 24px 24px; }
+  .cut:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .cut:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .cut:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
+  .cut figure { margin: 0; }
+  .frame { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--frame); }
+  .frame svg, .frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .frame video { background: #0B0C0E; }
+  .cut figcaption .dur { display: inline; margin-left: 8px; font-size: 14px; font-weight: 400; color: var(--on-stage-muted); }
+  .lbl { position: absolute; transform: translate(-50%, -50%); font-size: 13px; line-height: 1; color: var(--on-stage-muted); white-space: nowrap; }
+  .lbl.on { color: var(--mark); }
+  .cut figcaption { margin-top: 12px; }
+  .cut figcaption strong { display: block; color: var(--on-stage); font-weight: 600; font-size: 16px; }
+  .cut figcaption span { display: block; font-size: 15px; line-height: 1.6; }
+  .cut.main figcaption strong { font-size: 18px; }
+  .cut.main figcaption span { font-size: 16px; }
+
+  /* 제작 과정 */
+  .process { padding: clamp(64px, 8vw, 112px) 0; }
+  .steps { list-style: none; margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); counter-reset: step; }
+  .steps li { padding: 20px 24px 0 0; counter-increment: step; }
+  .steps li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+  .steps li::before { content: counter(step); display: block; font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  .steps h3 { font-size: 19px; margin-bottom: 6px; }
+  .steps p { font-size: 15px; line-height: 1.65; }
+  .note { margin-top: 32px; font-size: 15px; color: var(--muted); }
+
+  /* 상담 안내 */
+  .contact { padding: clamp(64px, 8vw, 112px) 0; border-top: 1px solid var(--line); }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+  .contact .btn { margin-top: 28px; }
+  .mail { display: inline-block; margin-top: 12px; font-size: 15px; color: var(--ink); text-decoration: none; }
+  .prep { border-top: 1px solid var(--line); }
+  .prep div { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 16px; }
+  .prep dt { color: var(--ink); font-weight: 600; }
+
+
+  /* 실제 작업 사례 */
+  .work { padding: clamp(64px, 8vw, 112px) 0; }
+  .work-grid { list-style: none; margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+  .work-grid video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0B0C0E; border-radius: var(--radius); }
+  .work-grid h3 { margin-top: 14px; font-size: 18px; color: var(--ink); }
+  .work-grid .kind { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+  .work-grid p { margin-top: 6px; font-size: 15px; line-height: 1.65; }
+  .reach { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .reach a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--ink); text-decoration: none; }
+  .biz { flex-basis: 100%; font-size: 13px; line-height: 1.7; }
+  @media (max-width: 760px) { .work-grid { grid-template-columns: minmax(0, 1fr); } }
+  .work.ads { padding-top: 0; }
+  .work-grid.shorts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+  .work-grid.shorts video { aspect-ratio: 9 / 16; }
+  .work-grid.shorts h3 { font-size: 17px; }
+  @media (max-width: 960px) { .work-grid.shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .work-grid.shorts { gap: 32px 16px; } .work-grid.shorts h3 { font-size: 16px; } .work-grid.shorts p { font-size: 14px; } }
+
+  footer { padding: 28px 0 36px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .foot { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .foot-name { color: var(--ink); font-weight: 600; }
+
+  @media (max-width: 960px) {
+    .cuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cut:nth-child(1) { grid-column: 1; grid-row: 1; }
+    .cut:nth-child(2) { grid-column: 2; grid-row: 1; }
+    .cut:nth-child(3) { grid-column: 1 / span 2; grid-row: 2; }
+    .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  @media (max-width: 760px) {
+    .uses { grid-template-columns: minmax(0, 1fr); }
+    .uses div, .uses div + div { padding: 14px 0; border-left: 0; }
+    .uses div + div { border-top: 1px solid var(--line); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps li, .steps li + li { padding: 20px 16px 24px 0; border-left: 0; }
+    .steps li:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+    .steps li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .hero .btn, .contact .btn { width: 100%; }
+    .cuts { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .cut:nth-child(1), .cut:nth-child(2), .cut:nth-child(3) { grid-column: 1; grid-row: auto; }
+    .cut.main { order: -1; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps li, .steps li + li, .steps li:nth-child(even) { padding: 18px 0 20px; border-left: 0; }
+    .steps li + li { border-top: 1px solid var(--line); }
+    .prep div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    header .btn.quiet { padding: 0 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: background-color 150ms ease, box-shadow 150ms ease; }
+    .btn:active { transform: none; }
+  }
+.lang{margin-right:14px;font-size:14px;color:inherit;text-decoration:none;opacity:.75}.lang:hover{opacity:1}
+</style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#main" translate="no">Dr. Hook</a>
+    <a class="lang" href="../" hreflang="ko">한국어</a> <a class="btn quiet" href="#contact">Request a quote</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <h1><span>Complex technology,</span> <span>explained in video.</span></h1>
+      <p class="desc">We turn your product photos, drawings and documents into explainer and trade-show videos — no film crew needed.</p>
+      <a class="btn" href="#contact">Request a quote</a>
+      <dl class="uses" aria-label="Videos we make">
+        <div><dt>Company overview</dt><dd>What you do and why it matters, in one video.</dd></div>
+        <div><dt>How it works</dt><dd>Structure and mechanism shown step by step.</dd></div>
+        <div><dt>Trade-show loops</dt><dd>Silent booth loops and presentation videos.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Our work</h2>
+      <p class="lead">Client work for corporations, associations, broadcasting, manufacturing and healthcare, plus in-house samples.</p>
+      <ul class="work-grid">
+        <li>
+          <video src="../media/cases/kdna.mp4" poster="../media/cases/kdna.jpg" controls playsinline preload="none" aria-label="Hyundai Kefico K-DNA core values motion graphics"></video>
+          <h3>Hyundai Kefico — K-DNA core values</h3>
+          <span class="kind">Client work · Motion graphics · 96 s</span>
+          <p>Mission and ways of working turned into keywords, illustrations and color graphics for every employee.</p>
+        </li>
+        <li>
+          <video src="../media/cases/bid-promo.mp4" poster="../media/cases/bid-promo.jpg" controls playsinline preload="none" aria-label="International congress bid video"></video>
+          <h3>International congress bid video</h3>
+          <span class="kind">Client work · English narration · 57 s excerpt of 3 min</span>
+          <p>Host-city strengths and figures from the client's materials, shown with a globe, charts and English captions.</p>
+        </li>
+        <li>
+          <video src="../media/cases/sbs-opening.mp4" poster="../media/cases/sbs-opening.jpg" controls playsinline preload="none" aria-label="SBS Love FM audition show — TOP 5 opening"></video>
+          <h3>SBS Love FM audition show — TOP 5 opening</h3>
+          <span class="kind">Broadcast · 25 s</span>
+          <p>Opening video introducing five finalists, built to broadcast specs.</p>
+        </li>
+        <li>
+          <video src="../media/cases/block-3d.mp4" poster="../media/cases/block-3d.jpg" controls playsinline preload="none" aria-label="Interlocking composite block — 3D explainer"></video>
+          <h3>Interlocking composite block — 3D explainer</h3>
+          <span class="kind">Client work · 20 s vertical</span>
+          <p>From product photos and a spec sheet only: how the blocks interlock and drain water, in 3D.</p>
+        </li>
+        <li>
+          <video src="../media/cases/nova-line.mp4" poster="../media/cases/nova-line.jpg" controls playsinline preload="none" aria-label="Industrial automation line (NOVA LINE)"></video>
+          <h3>Industrial automation line (NOVA LINE)</h3>
+          <span class="kind">In-house sample · 42 s</span>
+          <p>A fictional automation line explained step by step.</p>
+        </li>
+        <li>
+          <video src="../media/cases/salija-mediaboard.mp4" poster="../media/cases/salija-mediaboard.jpg" controls playsinline preload="none" aria-label="Clinic digital-signage ad"></video>
+          <h3>Clinic digital-signage ad</h3>
+          <span class="kind">Healthcare client · 20 s horizontal</span>
+          <p>Waiting-room and building-screen ad: services, treatment scenes, directions.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="work ads" id="ads" aria-labelledby="ads-title">
+    <div class="wrap">
+      <h2 id="ads-title">Ads & short-form</h2>
+      <p class="lead">Social ads, venue and stage visuals made from product photos and a short brief.</p>
+      <ul class="work-grid shorts">
+        <li>
+          <video src="../media/cases/ovelle-serum.mp4" poster="../media/cases/ovelle-serum.jpg" controls playsinline preload="none" aria-label="Derma booster serum ad (OVELLE)"></video>
+          <h3>Derma booster serum ad</h3>
+          <span class="kind">Beauty · In-house sample · 20 s vertical</span>
+          <p>Skin close-ups, ingredient textures and packshots.</p>
+        </li>
+        <li>
+          <video src="../media/cases/habit-on-app.mp4" poster="../media/cases/habit-on-app.jpg" controls playsinline preload="none" aria-label="Healthcare app ad (HABIT ON)"></video>
+          <h3>Healthcare app ad</h3>
+          <span class="kind">AI talent · In-house sample · 16 s vertical</span>
+          <p>An office worker's day after a health check-up, with AI talent and no shoot.</p>
+        </li>
+        <li>
+          <video src="../media/cases/venue-hall.mp4" poster="../media/cases/venue-hall.jpg" controls playsinline preload="none" aria-label="Banquet hall promo"></video>
+          <h3>Banquet hall promo</h3>
+          <span class="kind">Venue · In-house sample · 25 s vertical</span>
+          <p>Lighting, table setting and mood by time of day.</p>
+        </li>
+        <li>
+          <video src="../media/cases/stage-led.mp4" poster="../media/cases/stage-led.jpg" controls playsinline preload="none" aria-label="Stage LED backdrop for a Korean music performance"></video>
+          <h3>Stage LED backdrop for a Korean music performance</h3>
+          <span class="kind">Performance · In-house sample · 16 s vertical</span>
+          <p>Ink-wash style scenes, shown on the real stage screen.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stage" id="cases" aria-labelledby="cases-title">
+    <div class="wrap">
+      <div class="stage-head">
+        <h2 id="cases-title">From your documents to video</h2>
+      </div>
+
+            <!-- 세 컷이 같은 가상 장치 단면도(symbol #device)를 함께 쓴다. 실제 고객 장치가 아님 -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="device" viewBox="0 0 320 180">
+            <g fill="none" stroke="var(--dev-line)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M28 80 H104 M28 100 H104 M216 80 H292 M216 100 H292" vector-effect="non-scaling-stroke"/>
+              <path d="M104 80 V46 H216 V80 M104 100 V134 H216 V100" vector-effect="non-scaling-stroke"/>
+              <path d="M110 52 H210 V128 H110 Z" stroke-dasharray="2 4" opacity=".55" vector-effect="non-scaling-stroke"/>
+            </g>
+            <g fill="none" stroke="var(--dev-filter)" stroke-width="1.25" stroke-linecap="round">
+              <rect x="152" y="52" width="16" height="76" vector-effect="non-scaling-stroke"/>
+              <path d="M152 60 L168 52 M152 70 L168 62 M152 80 L168 72 M152 90 L168 82 M152 100 L168 92 M152 110 L168 102 M152 120 L168 112 M152 128 L168 122" vector-effect="non-scaling-stroke"/>
+            </g>
+            <g fill="var(--dev-particle)">
+              <circle cx="122" cy="72" r="2.6"/><circle cx="134" cy="96" r="2.2"/><circle cx="126" cy="114" r="2.4"/>
+              <circle cx="144" cy="84" r="2.4"/><circle cx="147" cy="106" r="2.6"/><circle cx="146" cy="66" r="2"/>
+              <circle cx="186" cy="88" r="1.1"/><circle cx="198" cy="104" r="1.1"/><circle cx="192" cy="72" r="1.1"/>
+            </g>
+            <g fill="none" stroke="var(--dev-flow)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M40 90 H78 M72 85 L78 90 72 95" vector-effect="non-scaling-stroke"/>
+              <path d="M240 90 H278 M272 85 L278 90 272 95" vector-effect="non-scaling-stroke"/>
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+
+      <ol class="cuts">
+        <li class="cut">
+          <figure>
+            <div class="frame">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Cross-section of a fictional device with inlet, filter layer and outlet" style="--dev-line:#C9CDD3;--dev-filter:#C9CDD3;--dev-particle:#8B9098;--dev-flow:#6B7078">
+                <use href="#device"/>
+                <path d="M160 148 V130" stroke="#6B7078" stroke-width="1" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <span class="lbl" style="left:20.6%;top:36%" aria-hidden="true">Inlet</span>
+              <span class="lbl" style="left:79.4%;top:36%" aria-hidden="true">Outlet</span>
+              <span class="lbl" style="left:50%;top:88%" aria-hidden="true">Filter</span>
+            </div>
+            <figcaption><strong>1. Overall structure</strong><span>Your drawings and photos become one clear cross-section.</span></figcaption>
+          </figure>
+        </li>
+        <li class="cut">
+          <figure>
+            <div class="frame">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Same cross-section with only the filter layer highlighted" style="--dev-line:#3E444C;--dev-filter:#E9B949;--dev-particle:#4A5058;--dev-flow:#3E444C">
+                <use href="#device"/>
+                <rect x="144" y="44" width="32" height="92" rx="3" fill="none" stroke="#E9B949" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+                <path d="M160 148 V137" stroke="#E9B949" stroke-width="1" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <span class="lbl on" style="left:50%;top:88%" aria-hidden="true">Filter</span>
+            </div>
+            <figcaption><strong>2. Key point</strong><span>We highlight the one part to explain and dim the rest.</span></figcaption>
+          </figure>
+        </li>
+        <li class="cut main">
+          <figure>
+            <div class="frame">
+              <video src="../media/demo-filter.mp4" poster="../media/demo-filter-poster.jpg" width="1280" height="720" controls playsinline preload="metadata" aria-describedby="demo-desc"></video>
+            </div>
+            <figcaption><strong>Final video <span class="dur">11 s · silent</span></strong><span id="demo-desc">From the exterior to the cross-section, pointing out inlet, outlet and filter, and showing large particles being caught — with captions.</span></figcaption>
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 id="process-title">How we work</h2>
+      <p class="lead">No shoot. We work from what you already have, by email.</p>
+      <ol class="steps">
+        <li><h3>1. Send materials</h3><p>Photos, catalog, drawings or CAD — whatever you have.</p></li>
+        <li><h3>2. Storyboard</h3><p>We send a storyboard and a first still before you pay anything.</p></li>
+        <li><h3>3. Production</h3><p>We build the video in English or any language you need.</p></li>
+        <li><h3>4. Revise & deliver</h3><p>Revisions by email, then final files for web, booth screens and social.</p></li>
+      </ol>
+      <p class="note">Price and schedule depend on length and materials. We reply with a quote by email, usually within one business day.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-title">Send us what you have</h2>
+        <p class="lead">You don't need everything. We'll propose a storyboard from what you send. Email only — no calls needed.</p>
+        <a class="btn" href="mailto:heejae711@gmail.com?subject=Video%20quote%20request&amp;body=Company%3A%0AProduct%3A%0AVideo%20use%20(explainer%20%2F%20trade-show%20loop%20%2F%20presentation)%3A%0ALength%20and%20language%3A%0ADeadline%3A%0A">Request a quote</a>
+        <div class="reach">
+          
+          
+          <a href="mailto:heejae711@gmail.com">heejae711@gmail.com</a>
+        </div>
+      </div>
+      <dl class="prep" aria-label="Helpful materials">
+        <div><dt>Product photos</dt><dd>Several angles if possible.</dd></div>
+        <div><dt>Overview</dt><dd>Company deck, catalog, presentation</dd></div>
+        <div><dt>Technical</dt><dd>Diagrams, drawings, CAD (STEP, STL, etc.)</dd></div>
+        <div><dt>Where it plays</dt><dd>Website, trade-show booth, presentation</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><span class="foot-name" translate="no">Dr. Hook</span><span>Explainer and trade-show videos from your own materials — Seoul, Korea</span><span class="biz">Dr. Hook · CEO Hui Jae Yang · Business reg. 501-08-76033 · Seoul, Korea · heejae711@gmail.com</span></div></footer>
+</body>
+</html>
