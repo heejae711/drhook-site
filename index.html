@@ -77,6 +77,63 @@
   .uses dt { color: var(--ink); font-weight: 600; font-size: 16px; }
   .uses dd { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: 2px; }
 
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 0 clamp(32px, 4vw, 56px); grid-template-areas: "t v" "c v"; grid-template-rows: auto 1fr; align-items: start; }
+  .hero-copy { grid-area: t; }
+  .hero-act { grid-area: c; }
+  .hero-film { grid-area: v; margin: 0; align-self: center; }
+  .hero-top h1 { font-size: clamp(29px, 3.3vw, 44px); line-height: 1.25; }
+  .hero-film button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: #0B0C0E; cursor: pointer; }
+  .hero-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .hero-film i { position: absolute; left: 10px; top: 10px; padding: 7px 10px; border-radius: var(--radius); background: rgba(11, 12, 14, .72); color: #fff; font-size: 13px; font-style: normal; font-weight: 500; line-height: 1; }
+  .hero-film button[aria-pressed="true"] i { display: none; }
+  .hero-film figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .hero .hero-btns .btn { margin-top: 0; }
+  .hero-btns .btn.quiet { min-height: 48px; padding: 0 24px; font-size: 16px; }
+  .promise { list-style: none; margin-top: 24px; font-size: 16px; line-height: 1.6; color: var(--ink); }
+  .promise li { padding: 4px 0 4px 22px; position: relative; }
+  .promise li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 10px; height: 5px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg); }
+  @media (max-width: 900px) {
+    .hero { padding-top: 24px; }
+    .hero-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "t" "v" "c"; grid-template-rows: none; }
+    .hero .hero-top .desc { margin-top: 12px; }
+    .hero-film { margin-top: 20px; }
+    .hero-btns { margin-top: 18px; }
+  }
+  @media (max-width: 560px) {
+    .hero .hero-btns { flex-wrap: nowrap; }
+    .hero .hero-btns .btn { width: auto; padding: 0 12px; flex: 1 1 auto; white-space: nowrap; }
+  }
+
+  .peel { background: var(--stage); color: var(--on-stage-muted); padding: clamp(48px, 6vw, 80px) 0 clamp(24px, 4vw, 48px); }
+  .peel h2 { color: var(--on-stage); }
+  .peel h2 .nb { white-space: nowrap; }
+  .peel-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; }
+  .peel-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-stage); font-size: 16px; font-weight: 600; text-underline-offset: 5px; }
+  .peel a:focus-visible, .peel button:focus-visible { outline-color: var(--mark); }
+  .peel-body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(32px, 4vw, 56px); align-items: start; margin-top: 20px; }
+  .peel-film { position: sticky; top: 24vh; grid-column: 2; grid-row: 1; margin: 0; }
+  .peel-film button { position: relative; display: block; width: 100%; aspect-ratio: 2.17; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: #0B0C0E; cursor: pointer; }
+  .peel-film video { position: absolute; left: 0; top: 0; width: 100%; height: 122%; object-fit: cover; object-position: 90% 0; transition: opacity 180ms ease; }
+  .peel-film .wait video { opacity: .15; }
+  .peel-film i { position: absolute; left: 10px; top: 10px; padding: 7px 10px; border-radius: var(--radius); background: rgba(11, 12, 14, .72); color: #fff; font-size: 13px; font-style: normal; font-weight: 500; line-height: 1; }
+  .peel-film button[aria-pressed="true"] i { display: none; }
+  .peel-film figcaption { padding-top: 8px; font-size: 14px; line-height: 1.5; }
+  .peel-steps { list-style: none; grid-column: 1; grid-row: 1; }
+  .peel-steps li { min-height: 52vh; display: flex; flex-direction: column; justify-content: center; padding-left: 20px; border-left: 2px solid var(--stage-line); transition: border-color 200ms ease; }
+  .peel-steps h3 { color: inherit; font-size: clamp(21px, 2vw, 26px); line-height: 1.35; transition: color 200ms ease; }
+  .peel-steps p { margin-top: 6px; font-size: 16px; line-height: 1.7; }
+  .peel-steps .on { border-color: var(--mark); }
+  .peel-steps .on h3 { color: var(--on-stage); }
+  @media (max-width: 760px) {
+    .peel-body { display: block; margin-top: 16px; }
+    .peel-film { top: 0; z-index: 1; margin: 0 calc(var(--gutter) * -1); background: var(--stage); }
+    .peel-film button { aspect-ratio: 1.75; border-radius: 0; }
+    .peel-film figcaption { padding: 6px var(--gutter) 8px; font-size: 13px; }
+    .peel-steps li { min-height: max(200px, 38vh); }
+  }
+  @media (max-height: 520px) { .peel-film { position: static; } .peel-steps li { min-height: 0; padding-top: 16px; padding-bottom: 16px; } }
+
   section { scroll-margin-top: 16px; }
   h2 { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.3; }
   .lead { margin-top: 10px; font-size: 16px; max-width: 32em; }
@@ -195,9 +252,25 @@
 <main id="main">
   <div class="hero">
     <div class="wrap">
-      <h1><span>복잡한 기술,</span> <span>이해되는 영상으로.</span></h1>
-      <p class="desc">제품 사진과 보유 자료로 기업·기술 소개 영상을 만듭니다.</p>
-      <a class="btn" href="#contact">제작 상담하기</a>
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h1><span>겉에서 안 보이는 장비 속,</span> <span>3D로 열어 보여드립니다.</span></h1>
+          <p class="desc">사진이나 도면 한 장이면 시작합니다. 첫 장면 그림을 무료로 보시고, 마음에 드실 때 계약하세요.</p>
+        </div>
+        <figure class="hero-film">
+          <button type="button" id="film" aria-pressed="false" aria-label="산업용 펌프 영상 재생 또는 멈춤"><video src="media/cases/pump-inside-3d.mp4" poster="media/cases/pump-inside-3d.jpg" width="1920" height="1080" muted loop playsinline preload="metadata"></video><i aria-hidden="true">눌러서 재생</i></button>
+          <figcaption>산업용 펌프 영상 30초. 가상의 펌프로 만든 자체 샘플입니다.</figcaption>
+        </figure>
+        <div class="hero-act">
+          <div class="hero-btns"><a class="btn" href="#contact">사진 한 장 보내기</a><a class="btn quiet" href="tel:01066450449">전화하기</a></div>
+          <ul class="promise">
+            <li>기계공학 전공자가 도면을 직접 보고 만듭니다.</li>
+            <li>내부 구조가 실제와 다르면 무료로 고칩니다.</li>
+            <li>밖으로 보이면 안 되는 기술은 빼고 그립니다.</li>
+            <li>보내주신 자료는 그 회사 영상에만 씁니다.</li>
+          </ul>
+        </div>
+      </div>
       <dl class="uses" aria-label="맡길 수 있는 영상">
         <div><dt>기업 소개</dt><dd>회사가 하는 일과 강점을 한 편에 정리합니다.</dd></div>
         <div><dt>제품 원리 설명</dt><dd>구조와 작동 방식을 순서대로 보여줍니다.</dd></div>
@@ -205,6 +278,26 @@
       </dl>
     </div>
   </div>
+
+  <section class="peel" id="peel" aria-labelledby="peel-title">
+    <div class="wrap">
+      <h2 id="peel-title">펌프 속을 <span class="nb">한 부분씩</span> 열어 보세요</h2>
+      <p class="lead">화면을 내리면 장면이 바뀝니다. 보내주신 장비도 이런 순서로 설명합니다.</p>
+      <p class="peel-links"><a href="#work">작업 사례 바로 보기</a><a href="#contact">연락처 바로 보기</a></p>
+      <div class="peel-body">
+        <figure class="peel-film">
+          <button type="button" id="peel-film" aria-pressed="false" aria-label="펌프 내부 영상 재생 또는 멈춤"><video data-src="media/cases/pump-inside-3d.mp4" poster="media/cases/pump-inside-3d.jpg" muted playsinline preload="none"></video><i aria-hidden="true">눌러서 재생</i></button>
+          <figcaption>가상의 펌프로 만든 자체 샘플입니다. AI를 활용했습니다.</figcaption>
+        </figure>
+        <ol class="peel-steps">
+          <li data-t="4 7.2 6.6"><h3>겉을 엽니다</h3><p>케이스를 잘라 속에 든 부품을 한눈에 보여줍니다.</p></li>
+          <li data-t="8 10.1 9"><h3>물길을 따라갑니다</h3><p>들어온 물이 임펠러 한가운데로 모입니다.</p></li>
+          <li data-t="11 13.8 12.5"><h3>임펠러가 물을 밀어냅니다</h3><p>회전하는 날개가 물을 바깥으로 보냅니다.</p></li>
+          <li data-t="23.5 26.3 25"><h3>베어링이 축을 잡습니다</h3><p>베어링 두 개가 축이 흔들리지 않게 받칩니다.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="wrap">
@@ -417,5 +510,49 @@
 </main>
 
 <footer><div class="wrap foot"><span class="foot-name" translate="no">닥터훅</span><span>촬영 없이 고객 자료로 만드는 기업·기술 소개 영상</span><span class="biz">상호 닥터훅 · 대표 양희재 · 사업자등록번호 501-08-76033 · 서울 영등포구 · 010-6645-0449 · heejae711@gmail.com</span></div></footer>
+<script>
+(function () {
+  var b = document.getElementById('film'), v = b.querySelector('video'), off = false;
+  function sync() { b.setAttribute('aria-pressed', String(!v.paused)); }
+  function play() { var p = v.play(); if (p && p.catch) p.catch(sync); }
+  v.muted = true;
+  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  b.addEventListener('click', function () { if (v.paused) { off = false; play(); } else { off = true; v.pause(); } });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return play();
+  new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { if (!off) play(); } else v.pause(); }, { threshold: 0.25 }).observe(b);
+})();
+</script>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var b = document.getElementById('peel-film'), v = b.querySelector('video'), li = [].slice.call(document.querySelectorAll('.peel-steps li'));
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, off = still, seen = false, seg = null, timer;
+  function sync() { b.setAttribute('aria-pressed', String(!v.paused)); }
+  function seek(t) { b.classList.add('wait'); v.currentTime = t; }
+  function run() {
+    if (!seg || v.readyState < 1) return;
+    if (off) return seek(seg[2]);
+    seek(seg[0]); v.playbackRate = 0.75;
+    if (seen) { var p = v.play(); if (p && p.catch) p.catch(function (e) { if (e.name === 'NotAllowedError') { off = true; seek(seg[2]); } sync(); }); }
+  }
+  function pick(el) {
+    li.forEach(function (x) { x.classList.toggle('on', x === el); });
+    seg = el.getAttribute('data-t').split(' ').map(Number);
+    clearTimeout(timer); timer = setTimeout(run, 120);
+  }
+  v.muted = true;
+  v.addEventListener('loadedmetadata', run);
+  v.addEventListener('seeked', function () { b.classList.remove('wait'); });
+  v.addEventListener('timeupdate', function () { if (seg && !v.paused && !v.seeking && v.currentTime >= seg[1]) seek(seg[0]); });
+  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  b.addEventListener('click', function () { if (v.paused) { off = false; seen = true; run(); } else { off = true; v.pause(); } });
+  new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); v.src = v.getAttribute('data-src'); v.preload = 'auto'; v.load(); } }, { rootMargin: '400px 0px' }).observe(b);
+  new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (!seen) v.pause(); else if (!off) run(); }, { threshold: 0.3 }).observe(b);
+  var line = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) pick(x.target); }); }, { rootMargin: '-60% 0px -39% 0px' });
+  li.forEach(function (x) { line.observe(x); });
+  pick(li[0]);
+})();
+</script>
 </body>
 </html>
